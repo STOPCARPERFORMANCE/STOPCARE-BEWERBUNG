@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Car Performance – Bewerbung</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f0f0f,#1a1a1a);
+color:white;
+}
+
+header{
+background:#111;
+padding:25px;
+text-align:center;
+border-bottom:3px solid red;
+}
+
+header h1{
+font-family:'Orbitron',sans-serif;
+color:red;
+}
+
+.container{
+max-width:900px;
+margin:40px auto;
+background:#1c1c1c;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(255,0,0,0.3);
+}
+
+h2{
+margin-bottom:20px;
+color:#ff2e2e;
+}
+
+label{
+display:block;
+margin-top:15px;
+margin-bottom:5px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:none;
+background:#2a2a2a;
+color:white;
+}
+
+textarea{
+min-height:120px;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+button{
+margin-top:20px;
+background:red;
+color:white;
+padding:15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.success{
+margin-top:20px;
+padding:15px;
+background:#1e3f1e;
+display:none;
+}
+
+.error{
+margin-top:20px;
+padding:15px;
+background:#4a1a1a;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>STOP CAR PERFORMANCE</h1>
+<p>Offizielle RP Bewerbung</p>
+
+</header>
+
+<div class="container">
+
+<h2>Persönliche Informationen</h2>
+
+<form id="applicationForm">
+
+<div class="row">
+
+<div>
+<label>Vorname</label>
+<input type="text" id="vorname" required>
+</div>
+
+<div>
+<label>Nachname</label>
+<input type="text" id="nachname" required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div>
+<label>Alter</label>
+<input type="number" id="alter" required>
+</div>
+
+<div>
+<label>Telefon</label>
+<input type="text" id="telefon" required>
+</div>
+
+</div>
+
+<label>Discord Name</label>
+<input type="text" id="discord" required>
+
+<label>Server Spielzeit</label>
+<input type="text" id="spielzeit" required>
+
+<label>Motivation</label>
+<textarea id="motivation" required></textarea>
+
+<label>Erfahrung</label>
+<textarea id="erfahrung" required></textarea>
+
+<label>Stärken</label>
+<textarea id="staerken" required></textarea>
+
+<label>Schwächen</label>
+<textarea id="schwaechen" required></textarea>
+
+<label>Verfügbarkeit</label>
+
+<select id="verfuegbarkeit">
+<option>5-10 Stunden</option>
+<option>10-20 Stunden</option>
+<option>20+ Stunden</option>
+</select>
+
+<button type="submit">Bewerbung absenden</button>
+
+<div class="success" id="successMsg">
+✅ Bewerbung erfolgreich gesendet
+</div>
+
+<div class="error" id="errorMsg">
+❌ Fehler beim senden
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+const webhookURL = "https://discord.com/api/webhooks/1478844645445337128/pK20dG7xVo_KXP4Cy8Oc34ZU43WIo2-hw5M-KVyAWfCqu_2khh8VTkYGWurbxi3beTdz";
+
+const form = document.getElementById("applicationForm");
+
+form.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const data = {
+
+embeds:[{
+
+title:"🚗 Neue Bewerbung - Stop Car Performance",
+
+color:16711680,
+
+fields:[
+
+{name:"Vorname",value:document.getElementById("vorname").value,inline:true},
+
+{name:"Nachname",value:document.getElementById("nachname").value,inline:true},
+
+{name:"Alter",value:document.getElementById("alter").value,inline:true},
+
+{name:"Telefon",value:document.getElementById("telefon").value,inline:true},
+
+{name:"Discord",value:document.getElementById("discord").value},
+
+{name:"Spielzeit",value:document.getElementById("spielzeit").value},
+
+{name:"Motivation",value:document.getElementById("motivation").value.substring(0,1024)},
+
+{name:"Erfahrung",value:document.getElementById("erfahrung").value.substring(0,1024)},
+
+{name:"Stärken",value:document.getElementById("staerken").value.substring(0,1024)},
+
+{name:"Schwächen",value:document.getElementById("schwaechen").value.substring(0,1024)},
+
+{name:"Verfügbarkeit",value:document.getElementById("verfuegbarkeit").value}
+
+],
+
+footer:{text:"Stop Car Performance Bewerbungssystem"},
+
+timestamp:new Date().toISOString()
+
+}]
+
+};
+
+try{
+
+const response = await fetch(webhookURL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+
+if(response.ok){
+
+document.getElementById("successMsg").style.display="block";
+document.getElementById("errorMsg").style.display="none";
+form.reset();
+
+}else{
+
+throw new Error();
+
+}
+
+}catch{
+
+document.getElementById("errorMsg").style.display="block";
+document.getElementById("successMsg").style.display="none";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
+<a href="https://discord.gg/Uxz63hRa" target="_blank">
+<button style="background:red;padding:12px 25px;border:none;border-radius:8px;color:white;cursor:pointer;">
+Discord Server beitreten
+</button>
+</a>
